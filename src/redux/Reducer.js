@@ -1,25 +1,31 @@
 import { CREATE, READ, UPDATE, DELETE } from "./Actions";
 
 const initialState = [];
+
 export const Reducer = (state = initialState, action) => {
   switch (action.type) {
     case CREATE:
-        state.push([action.id,action.title,action.status])
-        return {
-            state
-        }
-      break;
+      return [
+        ...state,
+        {
+          id: action.id,
+          title: action.title,
+          status: action.status,
+        },
+      ];
+
     case READ:
-        return {
-            state
-        }
-      break;
+      return state;
+
     case UPDATE:
-      break;
+      return state.map((task) =>
+        task.id === action.id ? { ...task, status: "Completed" } : task
+      );
+
     case DELETE:
-      break;
+      return state.filter((task) => task.id !== action.id);
+
     default:
-      break;
+      return state;
   }
 };
-
